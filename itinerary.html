@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西雅圖親子行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --bg-raised: #ffffff;
+    --ink: #21322e;
+    --ink-soft: #4c5f5a;
+    --ink-faint: #8b978f;
+    --line: #dcded2;
+    --line-soft: #e9e9e0;
+    --teal: #2c6e6a;
+    --teal-deep: #1c4c49;
+    --teal-tint: #e4efec;
+    --coral: #d97a4a;
+    --coral-tint: #f7e6da;
+    --gold: #b8933f;
+    --gold-tint: #f3ecd9;
+    --plum: #8e5a86;
+    --plum-tint: #f1e4ef;
+    --navy: #2b3a6b;
+    --navy-tint: #e6e8f2;
+    --shadow: 0 1px 2px rgba(33, 50, 46, 0.06), 0 8px 24px -12px rgba(33, 50, 46, 0.12);
+    --overlay: rgba(20, 28, 26, 0.55);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #182320;
+      --bg-raised: #1f2c28;
+      --ink: #ecf1ee;
+      --ink-soft: #b6c4bd;
+      --ink-faint: #79897f;
+      --line: #33443d;
+      --line-soft: #2a3934;
+      --teal: #5fa39d;
+      --teal-deep: #7fbcb5;
+      --teal-tint: #24403b;
+      --coral: #e39567;
+      --coral-tint: #3a2c22;
+      --gold: #d3b567;
+      --gold-tint: #3a3220;
+      --plum: #c98cc0;
+      --plum-tint: #382b37;
+      --navy: #8f9dd6;
+      --navy-tint: #262c47;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+      --overlay: rgba(6, 10, 9, 0.7);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #182320;
+    --bg-raised: #1f2c28;
+    --ink: #ecf1ee;
+    --ink-soft: #b6c4bd;
+    --ink-faint: #79897f;
+    --line: #33443d;
+    --line-soft: #2a3934;
+    --teal: #5fa39d;
+    --teal-deep: #7fbcb5;
+    --teal-tint: #24403b;
+    --coral: #e39567;
+    --coral-tint: #3a2c22;
+    --gold: #d3b567;
+    --gold-tint: #3a3220;
+    --plum: #c98cc0;
+    --plum-tint: #382b37;
+    --navy: #8f9dd6;
+    --navy-tint: #262c47;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+    --overlay: rgba(6, 10, 9, 0.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Noto Serif TC", "Georgia", serif;
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.4vw, 2.9rem);
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .subhead {
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    max-width: 64ch;
+  }
+
+  .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+  .stat {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    min-width: 132px;
+  }
+  .stat .num { font-family: "Space Mono", monospace; font-size: 1.3rem; font-weight: 700; color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+  .stat .label { font-size: 0.78rem; color: var(--ink-faint); margin-top: 2px; }
+  .stat.accent .num { color: var(--coral); }
+
+  section { margin-bottom: 56px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: 1.5rem; color: var(--ink); }
+  .section-note { font-size: 0.86rem; color: var(--ink-faint); }
+
+  /* ---------- Flights ---------- */
+  .flight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .flight-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .flight-card .dir { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .flight-card .route { font-family: "Space Mono", monospace; font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+  .flight-card .route .arrow { color: var(--ink-faint); margin: 0 6px; }
+  .flight-card ul { margin: 0; padding-left: 1.1em; font-size: 0.86rem; color: var(--ink-soft); }
+  .flight-card li { margin-bottom: 5px; }
+  .flight-card .why { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.82rem; color: var(--gold); font-weight: 600; }
+
+  /* ---------- Legend / table ---------- */
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  .table-scroll { overflow-x: auto; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; background: var(--bg-raised); }
+  thead th {
+    text-align: left; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em;
+    color: var(--teal-deep); background: var(--teal-tint); padding: 14px 16px;
+    position: sticky; top: 0; white-space: nowrap;
+  }
+  tbody td { padding: 16px; border-top: 1px solid var(--line-soft); vertical-align: top; font-size: 0.88rem; color: var(--ink-soft); }
+  tbody tr.conf-day td { background: var(--coral-tint); }
+  tbody tr.rest-day td { background: var(--teal-tint); }
+  .date-cell { white-space: nowrap; }
+  .date-cell .d { font-family: "Space Mono", monospace; font-weight: 700; color: var(--ink); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  .date-cell .dow { color: var(--ink-faint); font-size: 0.76rem; margin-top: 2px; }
+  .tag { display: inline-block; margin-top: 6px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 5px; background: var(--coral); color: #fff; }
+  .tag.arrive { background: var(--teal); }
+  .tag.leave { background: var(--gold); }
+  .hotel-cell { color: var(--ink-faint); font-size: 0.82rem; }
+  .free-note { display: inline-block; margin-top: 4px; font-size: 0.74rem; color: var(--ink-faint); font-style: italic; }
+
+  /* ---------- Map ---------- */
+  .map-panel { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  #map { height: 480px; width: 100%; background: var(--line-soft); }
+  .map-caption { font-size: 0.78rem; color: var(--ink-faint); margin-top: 10px; }
+  .leaflet-popup-content-wrapper { background: var(--bg-raised); color: var(--ink); border-radius: 10px; }
+  .leaflet-popup-tip { background: var(--bg-raised); }
+  .popup-name { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .popup-area { font-size: 0.72rem; color: var(--teal); font-weight: 600; margin-bottom: 6px; }
+  .popup-more {
+    display: inline-block; margin-top: 6px; font-size: 0.76rem; font-weight: 700;
+    color: var(--teal-deep); cursor: pointer; text-decoration: underline;
+  }
+  .pin-dot {
+    width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.35); border: 2px solid rgba(255,255,255,0.85);
+  }
+  .pin-dot span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
+  .pin-landmark { background: var(--teal); }
+  .pin-outdoor { background: var(--coral); }
+  .pin-indoor { background: var(--gold); }
+  .pin-food { background: var(--plum); }
+  .pin-hotel { background: var(--navy); }
+
+  .leaflet-control-layers {
+    background: var(--bg-raised) !important; color: var(--ink) !important;
+    border: 1px solid var(--line) !important; border-radius: 10px !important;
+    box-shadow: var(--shadow) !important; font-family: "Noto Sans TC", sans-serif; font-size: 0.82rem;
+  }
+  .leaflet-control-layers-toggle { filter: none; }
+  .leaflet-bar a { background: var(--bg-raised) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+
+  /* ---------- Cards ---------- */
+  .cat-block { margin-bottom: 30px; }
+  .cat-title {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+    color: var(--teal); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .cat-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; box-shadow: var(--shadow); text-align: left; cursor: pointer;
+    font-family: inherit; width: 100%; transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 14px -6px rgba(33,50,46,0.25), var(--shadow); outline: none; }
+  .card h3 { font-size: 1.02rem; color: var(--ink); margin-bottom: 4px; }
+  .card .area { font-size: 0.76rem; color: var(--teal); font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 0.86rem; color: var(--ink-soft); margin: 0; }
+  .card .toddler { margin-top: 10px; font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+  .card .tapnote { margin-top: 12px; font-size: 0.72rem; color: var(--ink-faint); }
+
+  /* ---------- Dining ---------- */
+  .dine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .dine-card {
+    border: 1px solid var(--line); background: var(--bg-raised); border-radius: 12px;
+    padding: 16px 18px; box-shadow: var(--shadow); text-align: left; cursor: pointer; width: 100%; font-family: inherit;
+  }
+  .dine-card:hover, .dine-card:focus-visible { transform: translateY(-2px); outline: none; }
+  .dine-card h3 { font-size: 0.96rem; color: var(--ink); margin-bottom: 3px; }
+  .dine-card .area { font-size: 0.74rem; color: var(--plum); font-weight: 600; margin-bottom: 6px; }
+  .dine-card p { font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Notes ---------- */
+  .notes { background: var(--teal-tint); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
+  .notes h2 { font-size: 1.2rem; margin-bottom: 12px; color: var(--teal-deep); }
+  .notes ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: 0.9rem; }
+  .notes li { margin-bottom: 8px; }
+  .notes li:last-child { margin-bottom: 0; }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 0.78rem; margin-top: 40px; }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: var(--overlay); display: none;
+    align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--bg-raised); border-radius: 16px; max-width: 480px; width: 100%;
+    padding: 28px 28px 24px; box-shadow: 0 20px 60px -12px rgba(0,0,0,0.4); position: relative;
+    max-height: 84vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover, .modal-close:focus-visible { background: var(--line-soft); outline: none; }
+  .modal-badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .modal-box h3 { font-size: 1.35rem; margin-bottom: 4px; padding-right: 30px; }
+  .modal-area { font-size: 0.82rem; color: var(--teal); font-weight: 600; margin-bottom: 14px; }
+  .modal-box p { font-size: 0.92rem; color: var(--ink-soft); margin: 0 0 14px; }
+  .modal-tip {
+    font-size: 0.85rem; color: var(--ink); background: var(--gold-tint); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px; font-weight: 500;
+  }
+  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .modal-actions a, .modal-actions button {
+    font-size: 0.82rem; font-weight: 700; padding: 9px 16px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none;
+    cursor: pointer; font-family: inherit;
+  }
+  .modal-actions a.primary, .modal-actions button.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .modal-actions a.primary:hover { background: var(--teal-deep); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 36px 16px 72px; }
+    #map { height: 380px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Family Trip · Seattle, WA</div>
+    <h1>西雅圖親子行程 2027</h1>
+    <p class="subhead">2027/4/3（六）出發 — 4/9（五）夜間搭機返台，夫妻＋3歲小朋友，全程留在西雅圖市區。4/7–4/9 配合 COSM 2027 學術會議（Seattle Convention Center / Sheraton Grand Seattle）；因回程為 4/10 凌晨紅眼班機，4/9 晚上即需前往機場，無法參加 COSM 4/10 當天場次。行程刻意放鬆步調、每天安排一項主要活動，並保留午休與時差緩衝時間。</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">6</div><div class="label">晚住宿（西雅圖）</div></div>
+      <div class="stat accent"><div class="num">3</div><div class="label">會議天數 4/7–4/9*</div></div>
+      <div class="stat"><div class="num">1</div><div class="label">飯店，全程不搬</div></div>
+      <div class="stat"><div class="num">~15h</div><div class="label">台灣／西雅圖時差</div></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <h2>航班參考</h2>
+      <div class="section-note">桃園（TPE）↔ 西雅圖（SEA），皆為長榮直飛，航程約 11 小時 50 分（去）／13 小時 30 分（回）。2027 年班表尚未正式公告，以下依目前規律班次推算，訂票前請務必再次確認實際時刻。</div>
+    </div>
+    <div class="flight-grid">
+      <div class="flight-card">
+        <div class="dir">去程 · 長榮 BR24 · 4/3（六）</div>
+        <div class="route">TPE <span class="arrow">→</span> SEA</div>
+        <ul>
+          <li>桃園約 23:00 起飛，飛行約 11h50m</li>
+          <li>因時差＋換日線，抵達西雅圖仍是同日（4/3）約晚間 8 點多</li>
+          <li>波音 787-10，提供豪華經濟艙</li>
+        </ul>
+        <div class="why">夜班機涵蓋台灣夜間到清晨，寶貝可在機上睡過一整晚，落地已是西雅圖當地晚間，直接回飯店休息、隔天照當地時間起床。</div>
+      </div>
+      <div class="flight-card">
+        <div class="dir">回程 · 長榮 BR25 · 4/10（六）凌晨</div>
+        <div class="route">SEA <span class="arrow">→</span> TPE</div>
+        <ul>
+          <li>西雅圖約 00:30–02:00 起飛（需 4/9 晚間先抵達機場）</li>
+          <li>飛行約 13h30m，抵達桃園約隔日（4/11）清晨至上午</li>
+          <li>波音 787-10，提供豪華經濟艙</li>
+        </ul>
+        <div class="why">此班機代表 4/9 晚上就要出發前往機場，<strong>4/10 全天都在飛行途中，無法參加 COSM 4/10 當天場次</strong>；行程已依此調整，COSM 僅安排 4/7–4/9 三天。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>時間表</h2>
+      <div class="section-note">建議住宿：Sheraton Grand Seattle（1400 6th Ave，緊鄰會議中心與 Pike Place / Seattle Center，全程入住免搬行李）</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--teal)"></i>抵達／緩衝日（步調放鬆）</span>
+      <span><i class="swatch" style="background:var(--coral)"></i>COSM 會議日（爸爸開會，媽咪＋寶貝市區活動，晚餐全家會合）</span>
+      <span><i class="swatch" style="background:var(--gold)"></i>返程日</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>日期</th><th>早上</th><th>午餐</th><th>下午</th><th>晚餐</th><th>晚上</th><th>住宿地</th></tr>
+        </thead>
+        <tbody>
+
+          <tr class="rest-day">
+            <td class="date-cell"><div class="d">4/3</div><div class="dow">週六</div><span class="tag arrive">抵達</span></td>
+            <td>台灣搭乘夜班機出發（詳見上方航班參考）</td>
+            <td>機上餐</td>
+            <td>抵達 SEA 機場（當地約晚間 8 點多），接駁飯店 check-in</td>
+            <td>飯店客房服務或步行可達的簡單選項，不必外出太久</td>
+            <td>依西雅圖當地時間直接就寢，第一晚就照當地作息</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="rest-day">
+            <td class="date-cell"><div class="d">4/4</div><div class="dow">週日</div></td>
+            <td>不強制早起，飯店早餐後 Pike Place Market 輕鬆漫步（花卉、水果攤，飛魚秀時間剛好可看，不必逛完全場）<span class="free-note">步調從容</span></td>
+            <td>Beecher's Handmade Cheese</td>
+            <td>飯店午休／泳池戲水，讓寶貝補眠、大人也緩解時差</td>
+            <td>5 Spot（步行可達，不必外出太遠）</td>
+            <td>早休息</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="rest-day">
+            <td class="date-cell"><div class="d">4/5</div><div class="dow">週一</div></td>
+            <td>Seattle Aquarium 水族館觸摸池</td>
+            <td>Pike Place Chowder</td>
+            <td>Seattle Great Wheel 摩天輪＋海濱悠閒散步，體力許可再走，不強求</td>
+            <td>Portage Bay Cafe</td>
+            <td>飯店休息</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="rest-day">
+            <td class="date-cell"><div class="d">4/6</div><div class="dow">週二</div></td>
+            <td>Woodland Park Zoo 動物園（安排一整個上午）</td>
+            <td>園內餐廳或自備輕食</td>
+            <td>飯店午休；體力充足可順道安排 Fremont Troll 拍照 ＋ Ballard Locks 看船過閘（兩地相距約10分鐘車程，皆非必去，依體力彈性安排）</td>
+            <td>CrackleMi（Fremont 越式）</td>
+            <td>飯店休息</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="conf-day">
+            <td class="date-cell"><div class="d">4/7</div><div class="dow">週三</div><span class="tag">會議 Day 1</span></td>
+            <td>爸爸出席 COSM；媽咪＋寶貝：Kerry Park 觀景台快速停留 → Space Needle 太空針塔 ＋ Chihuly Garden and Glass（同區域，動線輕鬆）</td>
+            <td>Seattle Center Armory 美食廣場</td>
+            <td>飯店午休或 Seattle Center 周邊散步</td>
+            <td>全家會合：Due' Cucina</td>
+            <td>家庭時間</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="conf-day">
+            <td class="date-cell"><div class="d">4/8</div><div class="dow">週四</div><span class="tag">會議 Day 2</span></td>
+            <td>爸爸開會；媽咪＋寶貝：Bainbridge Island Ferry 渡輪來回（船上空間大，寶貝可小睡）</td>
+            <td>船上輕食或 Bainbridge 小鎮簡餐</td>
+            <td>渡輪返回市區 → University of Washington 校園賞櫻＋Suzzallo Library（4月正值櫻花季，鄰近晚餐地點）</td>
+            <td>全家會合：Agua Verde Cafe（U-District，離校園步行可達）</td>
+            <td>家庭時間</td>
+            <td class="hotel-cell">Sheraton Grand Seattle</td>
+          </tr>
+
+          <tr class="conf-day">
+            <td class="date-cell"><div class="d">4/9</div><div class="dow">週五</div><span class="tag">會議最後一天＋出發日</span></td>
+            <td>爸爸出席 COSM 最後可參加場次；媽咪＋寶貝：Museum of Flight 飛行博物館</td>
+            <td>博物館附設餐廳</td>
+            <td>會議結束，全家會合：飯店退房（行李寄放櫃檯），Pike Place 最後採買紀念品或市區稍作休息</td>
+            <td>歡送晚餐：Beecher's Handmade Cheese（提早用餐，寶貝熟悉的口味，收假前不冒險）</td>
+            <td>領回行李，前往 SEA 機場，準備搭乘 BR25 凌晨班機</td>
+            <td class="hotel-cell">Sheraton Grand Seattle（當日退房）</td>
+          </tr>
+
+          <tr class="rest-day">
+            <td class="date-cell"><div class="d">4/10–11</div><div class="dow">六–日</div><span class="tag leave">返程</span></td>
+            <td>凌晨 00:30–02:00 自西雅圖起飛（BR25）</td>
+            <td>機上餐</td>
+            <td>飛行途中（跨換日線）</td>
+            <td>機上餐</td>
+            <td>約 4/11 清晨至上午抵達桃園機場（實際依航班為準）</td>
+            <td class="hotel-cell">機上</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>景點地圖</h2>
+      <div class="section-note">點選圖釘或下方景點卡片皆可查看簡介；右上角可切換顯示類別</div>
+    </div>
+    <div class="map-panel">
+      <div id="map"></div>
+    </div>
+    <div class="map-caption">地圖標示為大致地點，正式地址與營業資訊請以店家官網或 Google 地圖為準。</div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>景點簡介</h2>
+      <div class="section-note">以地標與戶外體驗為主，室內項目留作雨天備案 · 點選卡片看完整介紹</div>
+    </div>
+    <div id="spot-cards"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>餐廳推薦</h2>
+      <div class="section-note">皆避開油炸與生食，份量與口味對小孩友善 · 點選卡片看完整介紹</div>
+    </div>
+    <div id="food-cards" class="dine-grid"></div>
+  </section>
+
+  <section>
+    <div class="notes">
+      <h2>行程提醒</h2>
+      <ul>
+        <li>台灣與西雅圖時差約 15 小時，加上跨換日線，去程夜班機可讓一家人幾乎照常作息入睡，是最不傷身的安排；抵達後前 2–3 天刻意只排一項主要活動，其餘留白讓身體慢慢調整。</li>
+        <li>因回程 BR25 為 4/10 凌晨班機，4/9 晚上即需前往機場，COSM 僅能參加 4/7–4/9 三天，無法參加 4/10 當天場次；若之後改訂較晚班機或加住一晚，可再把 4/10 場次與行程補回。</li>
+        <li>4/7–4/9 會議期間，爸爸白天開會，媽咪＋寶貝的活動皆選在市區、車程 20–30 分鐘內，方便隨時會合或提早結束。</li>
+        <li>全程建議入住同一間飯店，避免帶 3 歲小孩搬行李換飯店；Sheraton Grand Seattle 位於市中心，步行或搭 Monorail 即可到多數景點。</li>
+        <li>西雅圖 4 月天氣多雲偶雨、日夜溫差大，建議攜帶輕便雨具、防滑推車雨罩。</li>
+        <li>COSM 2027 確切場次時間與 2027 年航班班表尚未正式公告，請於出發前 2–3 個月再次確認並訂票。</li>
+        <li>UW Quad 櫻花花期每年略有差異（通常 3 月底至 4 月初達到盛開），4/3–4/11 大機率能賞到花，仍建議出發前 1–2 週上網查詢 UW Bloom Cam／花況更新再確認。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>西雅圖親子行程 · 2027/4/3–4/11 · 為 Howee 一家規劃</footer>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+    <span class="modal-badge" id="modalBadge"></span>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-area" id="modalArea"></div>
+    <p id="modalDesc"></p>
+    <div class="modal-tip" id="modalTip"></div>
+    <div class="modal-actions">
+      <a href="#" id="modalMapLink" class="primary" target="_blank" rel="noopener">在 Google 地圖開啟</a>
+      <button type="button" id="modalLocate">在頁面地圖上定位</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CAT_LABEL = { landmark: "地標必訪", outdoor: "戶外體驗", indoor: "室內備案", food: "餐廳" };
+  var CAT_TINT = { landmark: "var(--teal-tint)", outdoor: "var(--coral-tint)", indoor: "var(--gold-tint)", food: "var(--plum-tint)" };
+  var CAT_COLOR = { landmark: "var(--teal-deep)", outdoor: "#a3532b", indoor: "#8a6a26", food: "var(--plum)" };
+  var CAT_ICON = { landmark: "★", outdoor: "🌲", indoor: "🏛", food: "🍽" };
+
+  var SPOTS = [
+    { id: "hotel", cat: "hotel", name: "Sheraton Grand Seattle", area: "Downtown · 住宿基地", lat: 47.6117, lng: -122.3344,
+      desc: "全程入住的飯店，緊鄰會議中心，步行或搭 Monorail 可達 Seattle Center、Pike Place、Waterfront 各景點。", tip: "" },
+
+    { id: "space-needle", cat: "landmark", name: "Space Needle", area: "Seattle Center", lat: 47.6205, lng: -122.3493,
+      desc: "西雅圖最具代表性的地標建築，184 公尺高的觀景台可 360 度俯瞰市區與海灣。",
+      tip: "★ 建議提前線上購票避開排隊" },
+    { id: "pike-place", cat: "landmark", name: "Pike Place Market ＋ Gum Wall", area: "Downtown", lat: 47.6097, lng: -122.3422,
+      desc: "西雅圖最老牌的市場，花卉、水果攤與飛魚拋接秀熱鬧非凡；市場旁 Post Alley 的口香糖牆是必拍的獵奇打卡點。",
+      tip: "★ 週末人潮較多，推車建議收摺輕便款方便穿梭" },
+    { id: "great-wheel", cat: "landmark", name: "Seattle Great Wheel", area: "Pier 57", lat: 47.6061, lng: -122.3421,
+      desc: "矗立於碼頭邊的摩天輪，車廂全罩式，緩緩升起可眺望 Elliott Bay 與市區天際線。",
+      tip: "★ 車廂內乘坐平穩，適合小小孩" },
+    { id: "kerry-park", cat: "landmark", name: "Kerry Park", area: "Queen Anne", lat: 47.6295, lng: -122.3608,
+      desc: "西雅圖最知名觀景台，可將 Space Needle 與市區天際線盡收眼底，拍全家福首選。",
+      tip: "★ 觀景平台空間有限，牽好小孩手" },
+    { id: "uw-quad", cat: "landmark", name: "UW Quad ＋ Suzzallo Library", area: "University of Washington", lat: 47.6558, lng: -122.3086,
+      desc: "華盛頓大學校園中庭 The Quad 兩側種植數十株櫻花樹，每年 3 月底至 4 月初盛開，是西雅圖最經典的賞櫻景點；緊鄰的 Suzzallo Library 哥德式閱覽室氣派恢弘，常被稱為「魔法圖書館」，外觀與大廳皆可自由參觀。",
+      tip: "★ 4 月初正值花期，草坪開闊好走，圖書館內請放低音量" },
+
+    { id: "ferry", cat: "outdoor", name: "Bainbridge Island Ferry", area: "Colman Dock 出發", lat: 47.6023, lng: -122.3393,
+      desc: "從市區碼頭步行登船，35 分鐘航程橫渡普吉特灣，回程可從海上眺望完整西雅圖天際線，是當地最經典的觀光體驗之一。",
+      tip: "★ 船上空間大好活動，小孩通常很喜歡看船、看海，也適合補眠" },
+    { id: "ballard-locks", cat: "outdoor", name: "Ballard Locks", area: "Ballard", lat: 47.6656, lng: -122.3963,
+      desc: "正式名稱 Hiram M. Chittenden Locks，可近距離看船隻升降過閘，另有魚梯可觀察鮭魚洄游。",
+      tip: "★ 大型機具＋動物，3 歲小孩很著迷" },
+    { id: "fremont-troll", cat: "outdoor", name: "Fremont Troll", area: "Fremont", lat: 47.6512, lng: -122.3466,
+      desc: "藏身於 Aurora 橋下的巨型水泥怪獸雕像，一手抓著一台真實金龜車，是免費又逗趣的拍照地標。",
+      tip: "★ 停留 10–15 分鐘即可，順路好安排，非必去" },
+    { id: "zoo", cat: "outdoor", name: "Woodland Park Zoo", area: "Phinney Ridge", lat: 47.6685, lng: -122.3541,
+      desc: "大型動物園，長頸鹿、大象、企鵝館皆受小孩歡迎，戶外園區佔地寬廣好散步。",
+      tip: "★ 建議安排一整個上午" },
+    { id: "flight-museum", cat: "outdoor", name: "Museum of Flight", area: "Boeing Field 附近", lat: 47.5183, lng: -122.3034,
+      desc: "波音發源地旁的航空博物館，館內外停放多架真實客機與噴射戰鬥機，戶外 Air Park 可近距離觀察機身。",
+      tip: "★ 對飛機、交通工具著迷的小孩會很興奮" },
+
+    { id: "chihuly", cat: "indoor", name: "Chihuly Garden and Glass", area: "Seattle Center", lat: 47.6206, lng: -122.3499,
+      desc: "玻璃藝術家 Dale Chihuly 的作品展，色彩鮮豔的玻璃裝置與花園交錯，室內外皆有展區。",
+      tip: "★ 色彩刺激豐富，走動空間大" },
+    { id: "aquarium", cat: "indoor", name: "Seattle Aquarium", area: "Waterfront", lat: 47.6073, lng: -122.3425,
+      desc: "水族館內設有觸摸池，可近距離觸摸海星、海葵，另有水獺與海鳥展區。",
+      tip: "★ 觸摸池是重點體驗" },
+    { id: "science-center", cat: "indoor", name: "Pacific Science Center", area: "Seattle Center", lat: 47.6187, lng: -122.3520,
+      desc: "互動科學展館，熱帶蝴蝶溫室是招牌展區，另有天文館與多項親子動手區，適合排入下雨備案。",
+      tip: "★ 蝴蝶館對 3 歲小孩特別友善" },
+    { id: "childrens-museum", cat: "indoor", name: "Seattle Children's Museum", area: "Seattle Center", lat: 47.6206, lng: -122.3538,
+      desc: "專為幼兒設計的遊戲型博物館，有迷你市場、醫生診所扮演區與繪本閱讀角。",
+      tip: "★ 全館皆針對學齡前兒童設計，適合排入下雨備案" },
+
+    { id: "beechers", cat: "food", name: "Beecher's Handmade Cheese", area: "Pike Place · 美式", lat: 47.6094, lng: -122.3425,
+      desc: "手工起司通心粉最受小孩歡迎，可現場看製作起司過程，非油炸不生食。", tip: "" },
+    { id: "chowder", cat: "food", name: "Pike Place Chowder", area: "Pike Place · 海鮮", lat: 47.6091, lng: -122.3417,
+      desc: "蒸煮海鮮巧達濃湯，非油炸、不生食，份量可分食。", tip: "" },
+    { id: "5spot", cat: "food", name: "5 Spot", area: "Queen Anne · 美式家庭餐廳", lat: 47.6296, lng: -122.3568,
+      desc: "在地家庭常光顧的復古美式餐館，選項多、氣氛輕鬆。", tip: "" },
+    { id: "portage-bay", cat: "food", name: "Portage Bay Cafe", area: "South Lake Union · 早午餐", lat: 47.6238, lng: -122.3357,
+      desc: "自助早餐吧附新鮮水果與楓糖漿，另有蔬食、無麩質選項。", tip: "" },
+    { id: "cracklemi", cat: "food", name: "CrackleMi", area: "Fremont · 越式", lat: 47.6510, lng: -122.3500,
+      desc: "米線、河粉為主，湯頭清爽，也有豆腐蔬食選項。", tip: "" },
+    { id: "due-cucina", cat: "food", name: "Due' Cucina", area: "多分店 · 義式手作麵食", lat: 47.6165, lng: -122.3380,
+      desc: "現點現做義大利麵，醬料可客製，適合挑食小孩。", tip: "" },
+    { id: "agua-verde", cat: "food", name: "Agua Verde Cafe", area: "U-District · 墨西哥", lat: 47.6497, lng: -122.3132,
+      desc: "玉米餅、酪梨莎莎醬為主，臨水景觀座位，菜單大眾化。", tip: "" },
+    { id: "ciudad", cat: "food", name: "Ciudad", area: "Georgetown · 葡式烤物", lat: 47.5535, lng: -122.3210,
+      desc: "家庭式分享菜，炭烤肉類與蔬菜可自由搭配份量。", tip: "" }
+  ];
+
+  var byId = {};
+  SPOTS.forEach(function (s) { byId[s.id] = s; });
+
+  /* ---------- Render cards ---------- */
+  function catTitle(cat) {
+    var el = document.createElement("div");
+    el.className = "cat-title";
+    el.textContent = CAT_LABEL[cat];
+    return el;
+  }
+
+  function spotCard(s) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card";
+    btn.setAttribute("data-id", s.id);
+    btn.innerHTML =
+      '<h3>' + s.name + '</h3>' +
+      '<div class="area">' + s.area + '</div>' +
+      '<p>' + s.desc + '</p>' +
+      (s.tip ? '<div class="toddler">' + s.tip + '</div>' : '') +
+      '<div class="tapnote">點選查看完整簡介與地圖位置 →</div>';
+    btn.addEventListener("click", function () { openModal(s.id); });
+    return btn;
+  }
+
+  function foodCard(s) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dine-card";
+    btn.setAttribute("data-id", s.id);
+    btn.innerHTML =
+      '<h3>' + s.name + '</h3>' +
+      '<div class="area">' + s.area + '</div>' +
+      '<p>' + s.desc + '</p>';
+    btn.addEventListener("click", function () { openModal(s.id); });
+    return btn;
+  }
+
+  var spotContainer = document.getElementById("spot-cards");
+  ["landmark", "outdoor", "indoor"].forEach(function (cat) {
+    var block = document.createElement("div");
+    block.className = "cat-block";
+    block.appendChild(catTitle(cat));
+    var grid = document.createElement("div");
+    grid.className = "card-grid";
+    SPOTS.filter(function (s) { return s.cat === cat; }).forEach(function (s) {
+      grid.appendChild(spotCard(s));
+    });
+    block.appendChild(grid);
+    spotContainer.appendChild(block);
+  });
+
+  var foodContainer = document.getElementById("food-cards");
+  SPOTS.filter(function (s) { return s.cat === "food"; }).forEach(function (s) {
+    foodContainer.appendChild(foodCard(s));
+  });
+
+  /* ---------- Modal ---------- */
+  var overlay = document.getElementById("modalOverlay");
+  var mBadge = document.getElementById("modalBadge");
+  var mTitle = document.getElementById("modalTitle");
+  var mArea = document.getElementById("modalArea");
+  var mDesc = document.getElementById("modalDesc");
+  var mTip = document.getElementById("modalTip");
+  var mMapLink = document.getElementById("modalMapLink");
+  var mLocate = document.getElementById("modalLocate");
+  var lastFocused = null;
+  var currentId = null;
+
+  function openModal(id) {
+    var s = byId[id];
+    if (!s) return;
+    currentId = id;
+    var cat = s.cat === "hotel" ? "landmark" : s.cat;
+    mBadge.textContent = s.cat === "hotel" ? "住宿基地" : CAT_LABEL[cat];
+    mBadge.style.background = s.cat === "hotel" ? "var(--navy-tint)" : CAT_TINT[cat];
+    mBadge.style.color = s.cat === "hotel" ? "var(--navy)" : CAT_COLOR[cat];
+    mTitle.textContent = s.name;
+    mArea.textContent = s.area;
+    mDesc.textContent = s.desc;
+    if (s.tip) { mTip.textContent = s.tip; mTip.style.display = "block"; }
+    else { mTip.style.display = "none"; }
+    mMapLink.href = "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
+    lastFocused = document.activeElement;
+    overlay.classList.add("open");
+    document.getElementById("modalClose").focus();
+    document.addEventListener("keydown", onKeydown);
+  }
+
+  function closeModal() {
+    overlay.classList.remove("open");
+    document.removeEventListener("keydown", onKeydown);
+    if (lastFocused) lastFocused.focus();
+  }
+
+  function onKeydown(e) { if (e.key === "Escape") closeModal(); }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+
+  mLocate.addEventListener("click", function () {
+    if (!currentId) return;
+    var s = byId[currentId];
+    closeModal();
+    document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () {
+      map.flyTo([s.lat, s.lng], 15, { duration: 0.6 });
+      var mk = markerById[currentId];
+      if (mk) mk.openPopup();
+    }, 350);
+  });
+
+  /* ---------- Map ---------- */
+  var map = L.map("map", { scrollWheelZoom: false }).setView([47.622, -122.345], 12);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  function pinIcon(cat) {
+    var cls = cat === "hotel" ? "pin-hotel" : "pin-" + cat;
+    var icon = cat === "hotel" ? "🏨" : CAT_ICON[cat];
+    return L.divIcon({
+      className: "",
+      html: '<div class="pin-dot ' + cls + '"><span>' + icon + '</span></div>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 26],
+      popupAnchor: [0, -24]
+    });
+  }
+
+  var layers = { landmark: L.layerGroup(), outdoor: L.layerGroup(), indoor: L.layerGroup(), food: L.layerGroup(), hotel: L.layerGroup() };
+  var markerById = {};
+
+  SPOTS.forEach(function (s) {
+    var marker = L.marker([s.lat, s.lng], { icon: pinIcon(s.cat) });
+    var popupHtml =
+      '<div class="popup-name">' + s.name + '</div>' +
+      '<div class="popup-area">' + s.area + '</div>' +
+      '<div class="popup-more" data-id="' + s.id + '">查看完整簡介 →</div>';
+    marker.bindPopup(popupHtml);
+    marker.on("popupopen", function () {
+      var el = document.querySelector('.leaflet-popup .popup-more[data-id="' + s.id + '"]');
+      if (el) el.addEventListener("click", function () { openModal(s.id); });
+    });
+    marker.addTo(layers[s.cat]);
+    markerById[s.id] = marker;
+  });
+
+  layers.hotel.addTo(map);
+  layers.landmark.addTo(map);
+  layers.outdoor.addTo(map);
+  layers.indoor.addTo(map);
+  layers.food.addTo(map);
+
+  L.control.layers(null, {
+    "🏨 住宿基地": layers.hotel,
+    "★ 地標必訪": layers.landmark,
+    "🌲 戶外體驗": layers.outdoor,
+    "🏛 室內備案": layers.indoor,
+    "🍽 餐廳": layers.food
+  }, { collapsed: false }).addTo(map);
+
+})();
+</script>
+</body>
+</html>
