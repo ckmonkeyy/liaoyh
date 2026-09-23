@@ -1,0 +1,357 @@
+<title>TOEFL 學習資源</title>
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface-alt: #ECE8DF;
+    --border: #DAD5C8;
+    --text: #1E2430;
+    --text-secondary: #5B6270;
+    --accent: #2F5D82;
+    --accent-soft: #E4EEF3;
+    --gold: #93691E;
+    --gold-soft: #F2E7CD;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #13171E;
+      --surface: #1B2029;
+      --surface-alt: #222835;
+      --border: #2D3542;
+      --text: #EAE8E1;
+      --text-secondary: #9BA1AD;
+      --accent: #7FB0D1;
+      --accent-soft: #1E3140;
+      --gold: #D9AE63;
+      --gold-soft: #2C2717;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #13171E;
+    --surface: #1B2029;
+    --surface-alt: #222835;
+    --border: #2D3542;
+    --text: #EAE8E1;
+    --text-secondary: #9BA1AD;
+    --accent: #7FB0D1;
+    --accent-soft: #1E3140;
+    --gold: #D9AE63;
+    --gold-soft: #2C2717;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans", -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+    line-height: 1.6;
+    padding: 0 20px;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding-block: 48px 64px;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: "Source Serif 4", Georgia, "Noto Serif TC", serif;
+    font-weight: 650;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 12px;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  .lede {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  h2 {
+    font-family: "Source Serif 4", Georgia, "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+
+  .section-note {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+
+  section {
+    margin-bottom: 44px;
+  }
+
+  .callout {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .callout .mark {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--surface);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .callout p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-title {
+    font-family: "Source Serif 4", Georgia, "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 16.5px;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .tag.gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .card-link {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+  }
+
+  .card-link:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Self-study reference</p>
+    <h1>TOEFL 學習資源</h1>
+    <p class="lede">從官方免費練習到考生整理的機經,分類收錄可直接使用的連結,方便讀書時快速查找。</p>
+  </header>
+
+  <section>
+    <h2>官方及免費練習(含解答)</h2>
+    <p class="section-note">題目品質穩定,適合作為主要練習來源。</p>
+    <div class="grid">
+
+      <div class="card">
+        <p class="card-title">ETS 官方免費練習</p>
+        <div class="tags">
+          <span class="tag">官方</span>
+          <span class="tag">聽力/閱讀/口說/寫作</span>
+        </div>
+        <p class="card-desc">ETS 自製題目與官方詳解,最貼近真實考試的難度與題型,建議作為練習起點。</p>
+        <a class="card-link" href="https://www.ets.org/s/toefl/free-practice/listening.html" target="_blank" rel="noopener">ets.org →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">TST Prep 聽力題庫</p>
+        <div class="tags">
+          <span class="tag">聽力</span>
+          <span class="tag">附解答 / PDF</span>
+        </div>
+        <p class="card-desc">100 題免費聽力練習,提供 PDF 下載與詳解,適合離線刷題。</p>
+        <a class="card-link" href="https://tstprep.com/articles/toefl/100-free-questions-for-the-listening-section-of-the-toefl-test-pdf-included/" target="_blank" rel="noopener">tstprep.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">TST Prep 閱讀題庫</p>
+        <div class="tags">
+          <span class="tag">閱讀</span>
+          <span class="tag">附解答 / PDF</span>
+        </div>
+        <p class="card-desc">100 題免費閱讀練習,同樣附 PDF 下載與詳解。</p>
+        <a class="card-link" href="https://tstprep.com/articles/toefl/100-reading-questions-for-the-toefl-test-pdf-included/" target="_blank" rel="noopener">tstprep.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">ExamEnglish 聽力練習</p>
+        <div class="tags">
+          <span class="tag">聽力</span>
+          <span class="tag">線上即時解答</span>
+        </div>
+        <p class="card-desc">按 Conversation / Lecture 分類的線上聽力題,作答後立即顯示正解。</p>
+        <a class="card-link" href="https://www.examenglish.com/TOEFL/toefl_listening.htm" target="_blank" rel="noopener">examenglish.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">BestMyTest 聽力練習</p>
+        <div class="tags">
+          <span class="tag">聽力</span>
+          <span class="tag">附解答</span>
+        </div>
+        <p class="card-desc">聽力模考題,附答案與說明,題型涵蓋校園對話與學術講座。</p>
+        <a class="card-link" href="https://www.bestmytest.com/toefl/listening" target="_blank" rel="noopener">bestmytest.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">BestMyTest 完整模考</p>
+        <div class="tags">
+          <span class="tag">全科模擬測驗</span>
+        </div>
+        <p class="card-desc">涵蓋四科的完整免費模擬測驗與解答說明。</p>
+        <a class="card-link" href="https://www.bestmytest.com/tw/toefl/practice-test" target="_blank" rel="noopener">bestmytest.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Magoosh 資源總表</p>
+        <div class="tags">
+          <span class="tag">資源彙整</span>
+          <span class="tag">2026 更新</span>
+        </div>
+        <p class="card-desc">整理各科練習、單字表與 App 推薦,適合當作資源地圖使用。</p>
+        <a class="card-link" href="https://magoosh.com/toefl/best-free-toefl-resources/" target="_blank" rel="noopener">magoosh.com →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>機經資源</h2>
+    <div class="callout">
+      <span class="mark">!</span>
+      <p>機經為考生依記憶整理的題型 / 主題預測,準確度因考次而異,口說與寫作的命中率通常低於閱讀與聽力。建議搭配上方官方練習交叉使用,不宜完全依賴。</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <p class="card-title">SK2 TOEFL Consultant Group</p>
+        <div class="tags">
+          <span class="tag gold">機經</span>
+          <span class="tag">使用說明</span>
+        </div>
+        <p class="card-desc">台灣考生常用的機經整理站,附有機經使用方式說明。</p>
+        <a class="card-link" href="http://sk2toefl.blogspot.com/p/blog-page_1.html" target="_blank" rel="noopener">sk2toefl.blogspot.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">SK2 TOEFL Facebook 社團</p>
+        <div class="tags">
+          <span class="tag gold">機經</span>
+          <span class="tag">社群整理</span>
+        </div>
+        <p class="card-desc">社團內考生整理的「學科機經」貼文,可搜尋近期考次討論。</p>
+        <a class="card-link" href="https://www.facebook.com/groups/435337806551600/posts/2490177774400916/" target="_blank" rel="noopener">facebook.com →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">菁英國際語言教育中心</p>
+        <div class="tags">
+          <span class="tag gold">機經</span>
+          <span class="tag">台灣補習班</span>
+        </div>
+        <p class="card-desc">補習班整理的托福真題機經回顧,定期更新近期考次內容。</p>
+        <a class="card-link" href="https://www.language-center.com.tw/toefl_exam.html" target="_blank" rel="noopener">language-center.com.tw →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-title">zhan.com 機經專區</p>
+        <div class="tags">
+          <span class="tag gold">機經</span>
+          <span class="tag">中國網站</span>
+        </div>
+        <p class="card-desc">中國考生社群整理的托福機經資料庫,涵蓋歷次考試主題。</p>
+        <a class="card-link" href="https://toefl.zhan.com/tfjijing/" target="_blank" rel="noopener">zhan.com →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    整理日期 2026 年 9 月,連結內容以各站當下版本為準,建議定期回來核對是否有更新。
+  </footer>
+</div>
