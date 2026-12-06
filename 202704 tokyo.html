@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京富士賞櫻親子行</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family trip notebook, clear and practical
+   IDEA: a folded spring travel map — Fuji blue sky, sakura pink markers
+   PICTURE: two hand-drawn schematic maps (Fuji area, Tokyo bay) with numbered pins
+   COLOUR and TYPE: indigo #1f2f5c, sky #dbe8f6, sakura #e9708f; Zen Maru Gothic titles, Noto Sans TC body
+   LAYOUT: hero band, map with list, day table, hotel cards, flights, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121826);--ink:light-dark(#1b2337,#e8ecf5);--mut:light-dark(#5b6478,#a3acc0);--ind:light-dark(#1f2f5c,#9fb4ec);--sky:light-dark(#dbe8f6,#1b2740);--sak:light-dark(#e9708f,#f28ca7);--line:light-dark(#d9dfe9,#2c3650);--card:light-dark(#f6f8fc,#18213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);color:var(--ind);margin-bottom:16px}
+a{color:var(--ind)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);color:var(--ind)}
+.hero p{color:var(--mut);margin:12px 0 0;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.facts span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:15px}
+.heroart{width:100%;height:auto;max-height:300px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.heroart{max-height:200px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>東京＋富士吉田<br>賞櫻親子行</h1>
+    <p>2027/4/5（一）– 4/11（日）・2 位大人＋1 位 4 歲小孩・河口湖段自駕，東京段搭電車。餐廳原則：非炸物、非生食。</p>
+    <div class="facts"><span>7 天 6 夜</span><span>長榮 BR192 / BR189</span><span>4 間住宿</span><span>機票＋住宿 TWD 99,882</span></div>
+    <nav class="nav scroll"><a href="#map">景點地圖</a><a href="#itinerary">每日行程</a><a href="#hotels">住宿</a><a href="#flights">機票</a><a href="#notes">提醒</a></nav>
+  </div>
+  <svg class="heroart" viewBox="0 0 520 300" role="img" aria-label="富士山與櫻花插圖">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd5f0"/><stop offset="1" stop-color="#eef4fb"/></linearGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5a9a"/><stop offset="1" stop-color="#1f2f5c"/></linearGradient>
+    <g id="bl"><circle r="9" fill="#f6b9c9"/><circle r="3" fill="#e9708f"/></g></defs>
+    <rect width="520" height="300" rx="18" fill="url(#sky)"/>
+    <path d="M40 260 L210 70 Q260 52 310 70 L480 260 Z" fill="url(#mt)"/>
+    <path d="M210 70 Q260 52 310 70 L340 105 L315 98 L298 116 L276 100 L258 118 L238 101 L218 113 L190 100 Z" fill="#fff"/>
+    <path d="M0 250 Q260 225 520 250 V300 H0Z" fill="#9cc0e6"/>
+    <path d="M0 268 Q260 248 520 270 V300 H0Z" fill="#7aa6d8"/>
+    <g><use href="#bl" x="40" y="70"/><use href="#bl" x="62" y="58"/><use href="#bl" x="80" y="80"/><use href="#bl" x="56" y="92"/><use href="#bl" x="98" y="64"/><use href="#bl" x="30" y="110"/><use href="#bl" x="470" y="90"/><use href="#bl" x="492" y="70"/><use href="#bl" x="455" y="66"/><use href="#bl" x="488" y="112"/></g>
+    <path d="M60 300 Q66 200 30 120 M66 220 Q90 160 98 70" stroke="#5a3b30" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M478 300 Q470 200 480 100" stroke="#5a3b30" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </svg>
+</div></header>
+
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.days button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--ind);color:var(--bg);border-color:var(--ind)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sak);outline-offset:2px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.days button{min-height:36px;padding:0 12px;font-size:14px}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.plist li.dim{opacity:.3}
+.plist li{transition:background .3s}.plist li.hl{background:light-dark(#fde3ea,#4a2433);opacity:1}
+.pin:hover circle:nth-child(2),.pin:focus circle:nth-child(2){stroke:#ffd84d}.pin:focus{outline:none}
+.chip{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.chip svg{width:16px;height:16px}
+.chip em{position:absolute;right:-5px;top:-5px;min-width:15px;height:15px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:700 10px/13px "Noto Sans TC",sans-serif;text-align:center;font-style:normal}
+.plist .nm{font-weight:700;text-decoration:none;color:var(--ink)}.plist .nm:hover{text-decoration:underline}
+.plist small{color:var(--mut);font-size:12px;margin-left:6px}
+.plist .bk{font-size:12px;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px;align-items:center}
+.legend .chip{display:inline-grid;width:22px;height:22px;vertical-align:middle;margin-right:4px}.legend .chip svg{width:13px;height:13px}
+.pin{cursor:pointer;transition:opacity .2s}.pin.dim{opacity:.2}
+@media(max-width:800px){.mapgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="map"><div class="wrap">
+  <h2>景點與住宿地圖</h2>
+  <div class="tabs" role="group" aria-label="地區"><button id="t-fuji" aria-pressed="true">富士吉田・河口湖</button><button id="t-tokyo" aria-pressed="false">東京・羽田</button></div>
+  <div class="mapgrid">
+    <div>
+      <div class="mapbox"><svg id="map-svg" viewBox="0 0 1000 640" role="img" aria-label="景點示意地圖"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div>
+      <div class="days" role="group" aria-label="依日期篩選" id="days"></div>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{background:var(--ind);color:var(--bg);text-align:left;padding:10px;font-weight:500;white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;color:var(--ind);white-space:nowrap}
+.tbl tr:nth-child(even) td{background:var(--card)}
+</style>
+<section class="band" id="itinerary" style="background:var(--card)"><div class="wrap">
+  <h2 id="daysh">每日行程</h2>
+  <div class="scroll"><table class="tbl stack"><thead><tr><th>日期</th><th>早上</th><th>午餐</th><th>下午</th><th>晚餐</th><th>晚上</th><th>住宿</th></tr></thead><tbody id="itin"></tbody></table></div>
+</div></section>
+
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.hcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.hcard .d{font-size:13px;color:var(--sak);font-weight:700}
+.hcard h3{margin:0;font-size:19px;line-height:1.3}
+.hcard p{margin:0;color:var(--mut);font-size:14px}
+.hcard .price{font-size:20px;font-weight:700;color:var(--ind);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ind);text-decoration:none;font-size:14px}
+.links a.pri{background:var(--ind);color:var(--bg)}
+</style>
+<section class="band" id="hotels"><div class="wrap">
+  <h2>住宿（Booking.com 已確認，皆可免費取消）</h2>
+  <div class="hgrid" id="hgrid"></div>
+  <p style="color:var(--mut);margin-top:14px">住宿合計 TWD 34,687。訂單詳情請到 <a href="https://secure.booking.com/mytrips.zh-tw.html">Booking.com「我的訂單」</a>查看（需登入）。</p>
+</div></section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.fcard{border-radius:16px;background:var(--ind);color:var(--bg);padding:20px}
+.fcard .r{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0}
+.fcard .t{font-size:clamp(28px,4vw,36px);font-weight:700;line-height:1;white-space:nowrap}
+.fcard small{opacity:.8;font-size:13px}
+</style>
+<section class="band" id="flights" style="background:var(--sky)"><div class="wrap">
+  <h2>機票（長榮航空）</h2>
+  <div class="fgrid">
+    <div class="fcard"><small>4/5（一）去程・BR192・經濟艙 基本 Basic (S)</small><div class="r"><div><div class="t">07:20</div><small>台北松山 TSA 第1航廈</small></div><div style="text-align:right"><div class="t">11:30</div><small>東京羽田 HND 第3航廈</small></div></div><small>飛行 3 小時 10 分</small></div>
+    <div class="fcard"><small>4/11（日）回程・BR189・經濟艙 經典 Standard (H)</small><div class="r"><div><div class="t">10:50</div><small>東京羽田 HND 第3航廈</small></div><div style="text-align:right"><div class="t">13:30</div><small>台北松山 TSA 第1航廈</small></div></div><small>飛行 3 小時 40 分</small></div>
+  </div>
+  <p style="margin-top:14px">機票總價 TWD 65,195（2 成人 46,592＋1 兒童 18,603）。去程為 Basic 票種，出發前到長榮官網確認托運行李額度。</p>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.notes li{border-left:4px solid var(--sak);background:var(--card);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px}
+footer{padding:24px max(5vw,16px);color:var(--mut);font-size:13px;text-align:center}
+</style>
+<section class="band" id="notes"><div class="wrap">
+  <h2>交通與提醒</h2>
+  <ul class="notes">
+    <li>富士回遊為全車指定席，發車前一個月開賣：4/6 新宿 → 富士山站、4/9 富士山站 → 新宿。</li>
+    <li>租車：台灣駕照正本＋日文譯本；6 歲以下須用兒童安全座椅，訂車時加訂。</li>
+    <li>新倉山櫻花季有交通管制，平日也很擁擠；觀景台約 400 階，推車上不去，8 點前到。</li>
+    <li>河口湖北岸夜櫻：櫻花祭期間點燈，日落～21:00（2027 年日期約 2–3 月公布）。</li>
+    <li>新宿 → 汐留搭都營大江戶線直達；新橋 ↔ 押上 ↔ 羽田搭都營淺草線＋京急直通，選「羽田空港」方向。</li>
+    <li>晴空塔、teamLab Planets 建議先上網預約時段。</li>
+    <li>富士吉田 4 月早晚約 0–4℃：羽絨外套、毛帽、推車防風毯。</li>
+    <li>免稅：同店未稅滿 ¥5,000，帶護照。2027 年開花預測約 1–2 月公布再微調。</li>
+  </ul>
+</div></section>
+<footer>行程規劃整理於 2026/12/7・地圖為示意圖，實際位置以 Google 地圖為準</footer>
+
+<script>
+{
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const bk=q=>'https://www.booking.com/searchresults.zh-tw.html?ss='+encodeURIComponent(q);
+const COL={s:'#e9708f',r:'#d9822b',h:'#1f2f5c',t:'#6b7a90',a:'#3d7cc9'};
+const LBL={s:'景點',r:'餐廳',h:'住宿',t:'車站',a:'機場'};
+const IC={
+ s:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5c1.6 0 2.8 1.3 2.8 2.9 1.5-.6 3.2.3 3.6 1.9.4 1.5-.5 3-1.9 3.5 1 1.2.8 3-.5 3.9-1.3.9-3 .6-3.9-.6-.6 1.4-2.3 2.1-3.8 1.4-1.4-.7-2-2.3-1.4-3.7-1.5-.3-2.5-1.8-2.2-3.3.3-1.6 1.9-2.6 3.4-2.2C8.3 5.1 10 3.5 12 3.5z"/><circle cx="12" cy="11" r="1.6" fill="#fff"/></g>',
+ r:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v5"/><path d="M17 21V3c-2 1-3 3.5-3 7 0 2 1 3 3 3"/></g>',
+ h:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 14h18v5M21 14v-1.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="2"/></g>',
+ t:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 20l2-3M16 20l-2-3"/><circle cx="9" cy="13.5" r=".6" fill="#fff"/><circle cx="15" cy="13.5" r=".6" fill="#fff"/></g>',
+ a:'<path fill="#fff" d="M21 15.5v-1.8l-7.5-4.6V4a1.5 1.5 0 0 0-3 0v5.1L3 13.7v1.8l7.5-2.3V18l-2 1.4V21l3.5-1 3.5 1v-1.6l-2-1.4v-4.8z"/>'
+};
+const icon=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${IC[k]}</svg>`;
+const P=[
+ {a:'fuji',k:'t',n:'富士山站（富士急行線）',o:[30,4],d:[6,9],lat:35.4846,lng:138.7962,q:'富士山駅 富士吉田',note:'富士回遊下車、租車／還車'},
+ {a:'fuji',k:'h',n:'FUJIYAMA BASE',o:[-14,-6],d:[6,7,8,9],lat:35.4840,lng:138.7948,q:'FUJIYAMA BASE 富士吉田市松山2-6-6',note:'富士山站步行約 1 分'},
+ {a:'fuji',k:'r',n:'吉田のうどん とがわ',o:[-6,-42],d:[6,8],lat:35.4850,lng:138.7975,q:'吉田のうどん とがわ 富士吉田',note:'4/6、4/8 午餐（吉田烏龍麵）'},
+ {a:'fuji',k:'s',n:'富士急樂園 湯瑪士樂園',d:[6],lat:35.4868,lng:138.7798,q:'トーマスランド 富士急ハイランド',note:'4/6 下午'},
+ {a:'fuji',k:'s',n:'河口湖北岸（櫻花祭主會場・夜櫻）',d:[7],lat:35.5185,lng:138.7560,q:'河口湖円形ホール',note:'4/7 上午賞櫻、晚上夜櫻'},
+ {a:'fuji',k:'r',n:'ほうとう不動 東恋路店',d:[7],lat:35.5050,lng:138.7735,q:'ほうとう不動 東恋路店',note:'4/7 午餐（餺飥鍋）'},
+ {a:'fuji',k:'s',n:'大石公園',d:[7],lat:35.5240,lng:138.7395,q:'大石公園 富士河口湖町',note:'4/7 下午'},
+ {a:'fuji',k:'s',n:'新倉山淺間公園（五重塔）',d:[8],lat:35.5010,lng:138.8020,q:'新倉山浅間公園',note:'4/8 早上 8 點前'},
+ {a:'fuji',k:'s',n:'本町通（富士山街景）',d:[8],lat:35.4905,lng:138.8045,q:'富士吉田 本町通り',note:'4/8'},
+ {a:'fuji',k:'s',n:'北口本宮冨士淺間神社',d:[8],lat:35.4790,lng:138.7985,q:'北口本宮冨士浅間神社',note:'4/8 下午'},
+ {a:'fuji',k:'s',n:'忍野八海（選配）',d:[8],lat:35.4600,lng:138.8330,q:'忍野八海',note:'體力夠再去'},
+ {a:'tokyo',k:'a',n:'羽田機場 第3航廈',o:[-30,0],d:[5,10,11],lat:35.5444,lng:139.7676,q:'羽田空港第3ターミナル',note:'4/5 抵達、4/11 出發'},
+ {a:'tokyo',k:'h',n:'新宿西鐵酒店',o:[-16,-8],d:[5,6],lat:35.6949,lng:139.6953,q:'西鉄イン新宿',note:'丸之內線西新宿站步行約 2 分'},
+ {a:'tokyo',k:'t',n:'新宿站（富士回遊）',o:[12,10],d:[6,9],lat:35.6896,lng:139.7006,q:'新宿駅',note:'富士回遊發車站'},
+ {a:'tokyo',k:'s',n:'新宿御苑',d:[5],lat:35.6852,lng:139.7101,q:'新宿御苑',note:'4/5 下午賞櫻'},
+ {a:'tokyo',k:'h',n:'Villa Fontaine Grand 東京汐留',o:[26,-12],d:[9,10],lat:35.6648,lng:139.7618,q:'ヴィラフォンテーヌグランド東京汐留',note:'汐留站步行約 1 分'},
+ {a:'tokyo',k:'t',n:'新橋站（淺草線）',o:[-24,4],d:[9,10],lat:35.6664,lng:139.7583,q:'新橋駅 都営浅草線',note:'直達押上、羽田'},
+ {a:'tokyo',k:'s',n:'晴空塔＋墨田水族館',d:[9],lat:35.7101,lng:139.8107,q:'東京スカイツリー',note:'4/9 下午'},
+ {a:'tokyo',k:'r',n:'東京晴空街道（Solamachi）',o:[14,44],d:[9],lat:35.7101,lng:139.8107,q:'東京ソラマチ',note:'4/9 晚餐'},
+ {a:'tokyo',k:'s',n:'隅田公園（櫻花）',d:[9],lat:35.7128,lng:139.8028,q:'隅田公園 墨田区',note:'4/9 傍晚'},
+ {a:'tokyo',k:'s',n:'Urban Dock LaLaport 豐洲',o:[-30,-16],d:[10],lat:35.6553,lng:139.7898,q:'アーバンドック ららぽーと豊洲',note:'apres les cours、petit main'},
+ {a:'tokyo',k:'s',n:'豐洲公園',o:[28,-8],d:[10],lat:35.6538,lng:139.7930,q:'豊洲公園',note:'幼兒遊具'},
+ {a:'tokyo',k:'s',n:'teamLab Planets（選配）',o:[0,30],d:[10],lat:35.6491,lng:139.7898,q:'チームラボプラネッツ TOKYO',note:'需預約'},
+ {a:'tokyo',k:'h',n:'Villa Fontaine Grand 羽田機場',o:[16,0],d:[10,11],lat:35.5452,lng:139.7690,q:'ヴィラフォンテーヌグランド羽田空港',note:'第3航廈直結'}
+];
+const BOX={fuji:{la:[35.452,35.532],ln:[138.722,138.842]},tokyo:{la:[35.530,35.726],ln:[139.672,139.832]}};
+const W=1000,H=640;
+const xy=(a,p)=>{const b=BOX[a];return[(p.lng-b.ln[0])/(b.ln[1]-b.ln[0])*W,(b.la[1]-p.lat)/(b.la[1]-b.la[0])*H]};
+const geo=(a,pts)=>pts.map(([ln,la])=>xy(a,{lat:la,lng:ln}).map(v=>v.toFixed(0)).join(',')).join(' ');
+const BG={
+ fuji:`<rect width="1000" height="640" fill="#e6efe3"/>
+  <polygon points="${geo('fuji',[[138.722,35.510],[138.735,35.521],[138.752,35.523],[138.768,35.524],[138.783,35.518],[138.792,35.509],[138.784,35.503],[138.770,35.507],[138.755,35.510],[138.740,35.507],[138.725,35.503]])}" fill="#9cc0e6"/>
+  <text x="${xy('fuji',{lat:35.5145,lng:138.745})[0]}" y="${xy('fuji',{lat:35.5145,lng:138.745})[1]}" fill="#3d5a9a" font-size="22" font-weight="700" text-anchor="middle">河口湖</text>
+  <polygon points="${geo('fuji',[[138.835,35.452],[138.842,35.452],[138.842,35.470],[138.838,35.468]])}" fill="#9cc0e6" opacity=".5"/>
+  <path d="M30 640 L130 470 Q160 452 190 470 L290 640Z" fill="#3d5a9a" opacity=".85"/><path d="M130 470 Q160 452 190 470 L205 495 L182 488 L160 502 L140 488 L118 495Z" fill="#fff"/>
+  <text x="160" y="610" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">富士山方向</text>
+  <path d="${(()=>{const s=[[138.7962,35.4846],[138.799,35.492],[138.796,35.500],[138.785,35.506],[138.771,35.508]].map(([ln,la])=>xy('fuji',{lat:la,lng:ln}));return 'M'+s.map(p=>p.join(' ')).join(' L')})()}" stroke="#b3bccb" stroke-width="5" fill="none" stroke-dasharray="10 8"/>`,
+ tokyo:`<rect width="1000" height="640" fill="#eceae4"/>
+  <polygon points="${geo('tokyo',[[139.735,35.530],[139.748,35.575],[139.742,35.615],[139.760,35.640],[139.772,35.645],[139.783,35.640],[139.800,35.641],[139.815,35.647],[139.832,35.644],[139.832,35.530]])}" fill="#9cc0e6"/>
+  <polygon points="${geo('tokyo',[[139.750,35.536],[139.790,35.536],[139.795,35.558],[139.758,35.560]])}" fill="#d6d3cb"/>
+  <text x="${xy('tokyo',{lat:35.590,lng:139.800})[0]}" y="${xy('tokyo',{lat:35.590,lng:139.800})[1]}" fill="#3d5a9a" font-size="22" font-weight="700" text-anchor="middle">東京灣</text>
+  <path d="${(()=>{const s=[[139.800,35.726],[139.799,35.705],[139.792,35.688],[139.783,35.672],[139.776,35.655],[139.772,35.646]].map(([ln,la])=>xy('tokyo',{lat:la,lng:ln}));return 'M'+s.map(p=>p.join(' ')).join(' L')})()}" stroke="#9cc0e6" stroke-width="10" fill="none"/>
+  <text x="${xy('tokyo',{lat:35.700,lng:139.792})[0]-14}" y="${xy('tokyo',{lat:35.700,lng:139.792})[1]}" fill="#3d5a9a" font-size="16" text-anchor="end">隅田川</text>`
+};
+let area='fuji',day=0;
+const svg=document.getElementById('map-svg'),list=document.getElementById('plist'),daysEl=document.getElementById('days');
+function render(){
+  const pts=P.map((p,i)=>({...p,i:i+1})).filter(p=>p.a===area);
+  const on=p=>!day||p.d.includes(day);
+  svg.innerHTML=BG[area]+pts.map(p=>{const[x0,y0]=xy(area,p),x=x0+(p.o?p.o[0]:0),y=y0+(p.o?p.o[1]:0);return `<g class="pin${on(p)?'':' dim'}" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.n}"><circle cx="${x}" cy="${y+3}" r="21" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="20" fill="${COL[p.k]}" stroke="#fff" stroke-width="3"/><svg x="${x-11}" y="${y-11}" width="22" height="22" viewBox="0 0 24 24">${IC[p.k]}</svg><circle cx="${x+16}" cy="${y-16}" r="10" fill="#fff" stroke="${COL[p.k]}" stroke-width="2"/><text x="${x+16}" y="${y-12}" fill="#1b2337" font-size="12" font-weight="700" text-anchor="middle">${p.i}</text></g>`}).join('');
+  list.innerHTML=pts.map(p=>`<li id="pt-${p.i}" class="${on(p)?'':'dim'}"><span class="chip" style="background:${COL[p.k]}">${icon(p.k,16)}<em>${p.i}</em></span><div><a class="nm" href="${gm(p.q)}">${p.n}</a><small>${p.note}</small></div>${p.k==='h'?`<a class="bk" href="${bk(p.q)}">Booking</a>`:'<span></span>'}</li>`).join('');
+  const ds=[...new Set(pts.flatMap(p=>p.d))].sort((a,b)=>a-b);
+  daysEl.innerHTML=[0,...ds].map(d=>`<button data-d="${d}" aria-pressed="${d===day}">${d?'4/'+d:'全部'}</button>`).join('');
+}
+document.getElementById('t-fuji').onclick=e=>{area='fuji';day=0;setTab()};
+document.getElementById('t-tokyo').onclick=e=>{area='tokyo';day=0;setTab()};
+function setTab(){document.getElementById('t-fuji').setAttribute('aria-pressed',area==='fuji');document.getElementById('t-tokyo').setAttribute('aria-pressed',area==='tokyo');render()}
+const go=g=>{if(!g)return;const li=document.getElementById('pt-'+g.dataset.i);if(!li)return;document.querySelectorAll('.plist li.hl').forEach(x=>x.classList.remove('hl'));li.classList.add('hl');li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});clearTimeout(go.t);go.t=setTimeout(()=>li.classList.remove('hl'),2600)};
+svg.addEventListener('click',e=>go(e.target.closest('.pin')));
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e.target.closest('.pin'))}});
+daysEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;render()});
+render();
+document.getElementById('legend').innerHTML=['s','r','h','t','a'].map(k=>`<span><span class="chip" style="background:${COL[k]}">${icon(k,13)}</span>${LBL[k]}</span>`).join('')+'<span>示意圖，位置為概略；點圖示可跳到清單，點名稱開 Google 地圖</span>';
+
+const IT=[
+ ['4/5（一）','BR192 07:20 松山 → 11:30 羽田第3航廈','羽田或新宿：拉麵／蛋包飯','新宿飯店放行李 → 新宿御苑賞櫻（雨天：東京玩具美術館）','新宿涮涮鍋','早點休息','新宿西鐵酒店'],
+ ['4/6（二）','新宿搭富士回遊 → 富士山站，取租車','富士山站周邊：吉田烏龍麵','湯瑪士樂園（開車約 5 分）','富士吉田：燒肉','入住、休息','FUJIYAMA BASE'],
+ ['4/7（三）','開車到河口湖北岸賞櫻、搭遊覽船','ほうとう不動（餺飥鍋）','大石公園，或河口湖音樂與森林美術館','河口湖周邊餐廳','河口湖北岸夜櫻（日落～21:00），開車回住宿','FUJIYAMA BASE'],
+ ['4/8（四）','新倉山淺間公園（8 點前到）','吉田烏龍麵','本町通拍富士山、北口本宮冨士淺間神社（可加忍野八海）','富士吉田餐廳','收行李、加滿油','FUJIYAMA BASE'],
+ ['4/9（五）','富士山站還車 → 富士回遊回新宿 → 大江戶線到汐留寄放行李','汐留／新橋','新橋搭淺草線直達押上：晴空塔、墨田水族館、隅田公園賞櫻','晴空街道','淺草線回新橋 → 飯店','Villa Fontaine Grand 東京汐留'],
+ ['4/10（六）','退房寄放行李 → 百合海鷗號到豐洲','LaLaport 豐洲','LaLaport 豐洲、豐洲公園（可加 teamLab Planets）','LaLaport 豐洲','回汐留取行李 → 新橋搭淺草線／京急直通到羽田','Villa Fontaine Grand 羽田機場'],
+ ['4/11（日）','步行到第3航廈報到，BR189 10:50 起飛','機上','13:30 抵達松山','—','—','—']
+];
+document.getElementById('itin').innerHTML=IT.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+const HT=[
+ {d:'4/5 – 4/6・1 晚',n:'新宿西鐵酒店',a:'東京都新宿區西新宿 7-23-2・丸之內線西新宿站步行約 2 分',p:'7,949',q:'西鉄イン新宿',o:null},
+ {d:'4/6 – 4/9・3 晚',n:'FUJIYAMA BASE（富吉亞瑪貝斯住宿加早餐旅館）',a:'山梨縣富士吉田市松山 2-6-6・富士山站步行約 1 分・含早餐，晚餐外食',p:'9,338',q:'FUJIYAMA BASE 富士吉田',o:null},
+ {d:'4/9 – 4/10・1 晚',n:'Villa Fontaine Grand Tokyo Shiodome',a:'東京都港區東新橋 1-9-2・汐留站步行約 1 分、新橋站約 7 分',p:'9,574',q:'ヴィラフォンテーヌグランド東京汐留',o:'https://www.hvf.jp/'},
+ {d:'4/10 – 4/11・1 晚',n:'Villa Fontaine Grand Haneda Airport',a:'東京都大田區羽田空港 2-7-1・第3航廈直結・選三人或四人房',p:'7,826',q:'ヴィラフォンテーヌグランド羽田空港',o:'https://www.hvf.jp/'}
+];
+document.getElementById('hgrid').innerHTML=HT.map(h=>`<article class="hcard"><span class="d">${h.d}</span><h3>${h.n}</h3><p>${h.a}</p><span class="price">TWD ${h.p}</span><div class="links"><a class="pri" href="${bk(h.q)}">Booking.com</a>${h.o?`<a href="${h.o}">官方網站</a>`:''}<a href="${gm(h.q)}">Google 地圖</a></div></article>`).join('');
+}
+</script>
+</body>
+</html>
